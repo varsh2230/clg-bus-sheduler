@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVCCE Bus - 9 Compact Routes (PDF Updated)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb; --success: #10b981; --dark: #1f2937;
+            --light: #f8fafc; --border: #e2e8f0; --shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); }
+
+        /* Compact Top Nav */
+        .top-nav {
+            background: white; box-shadow: var(--shadow); padding: 0.75rem 1.5rem;
+            display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;
+        }
+        .nav-brand { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+        .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+        .nav-link { 
+            padding: 0.5rem 1rem; color: #64748b; text-decoration: none; 
+            border-radius: 6px; font-weight: 500; font-size: 0.9rem; transition: all 0.2s;
+        }
+        .nav-link:hover, .nav-link.active { background: var(--primary); color: white; }
+        .mobile-menu { display: none; background: none; border: none; font-size: 1.2rem; cursor: pointer; }
+
+        /* Compact Page Container */
+        .page-container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+        .page-content { display: none; animation: fadeIn 0.3s; }
+        .page-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Compact Page Header */
+        .page-header { text-align: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid var(--primary); }
+        .page-title { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.5rem; }
+        .page-subtitle { font-size: 1rem; color: #64748b; }
+
+        /* ULTRA COMPACT Stats */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: white; padding: 1.25rem 1rem; border-radius: 12px; box-shadow: var(--shadow); text-align: center;
+        }
+        .stat-number { font-size: 2rem; font-weight: 700; color: var(--primary); margin-bottom: 0.25rem; }
+        .stat-label { font-size: 0.85rem; color: #64748b; }
+
+        /* ULTRA COMPACT Route Cards - MINIMAL SIZE */
+        .routes-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem;
+        }
+        .route-card {
+            background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);
+            transition: all 0.3s; cursor: pointer; height: 280px; display: flex; flex-direction: column;
+        }
+        .route-card:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.15); }
+        .route-header {
+            background: var(--primary); color: white; padding: 1rem; text-align: center;
+        }
+        .route-number { font-size: 1.8rem; font-weight: 700; }
+        .route-origin { font-size: 0.95rem; opacity: 0.9; margin-top: 0.25rem; }
+        .route-body { 
+            padding: 1rem; flex: 1; overflow-y: auto; 
+        }
+        .timing-row {
+            display: flex; justify-content: space-between; padding: 0.6rem 0; 
+            font-size: 0.9rem; border-bottom: 1px solid #f1f5f9;
+        }
+        .timing-row:last-child { border-bottom: none; font-weight: 600; color: var(--success); }
+        .time { font-weight: 600; color: var(--success); font-size: 1rem; min-width: 60px; }
+        .more-stops { text-align: center; color: #64748b; font-size: 0.85rem; padding-top: 0.5rem; }
+
+        /* Compact Schedule Table */
+        .schedule-table {
+            background: white; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); margin-top: 1.5rem;
+        }
+        .schedule-table table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .schedule-table th, .schedule-table td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        .schedule-table th { background: #f8fafc; font-weight: 600; font-size: 0.85rem; }
+        .schedule-table tbody tr:hover { background: #f8fafc; cursor: pointer; }
+
+        /* Compact Student Queries */
+        .student-queries {
+            background: white; border-radius: 12px; padding: 1.5rem; box-shadow: var(--shadow); margin-top: 2rem;
+        }
+        .query-form { display: grid; grid-template-columns: 1fr 220px; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .query-input {
+            width: 100%; padding: 1rem; border: 2px solid var(--border); border-radius: 8px; 
+            font-size: 0.95rem; resize: vertical; min-height: 100px; font-family: inherit;
+        }
+        .query-submit {
+            height: fit-content; align-self: end; background: var(--success); color: white; 
+            border: none; padding: 1rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .query-submit:hover { background: #059669; transform: translateY(-2px); }
+        .queries-list { display: flex; flex-direction: column; gap: 1rem; }
+        .query-item {
+            padding: 1.25rem; background: #f8fafc; border-radius: 8px; border-left: 3px solid var(--primary);
+            font-size: 0.95rem;
+        }
+        .query-meta { 
+            display: flex; justify-content: space-between; align-items: center; 
+            font-size: 0.8rem; color: #64748b; margin-top: 0.75rem;
+        }
+
+        /* Compact Modal */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5); z-index: 1000; backdrop-filter: blur(3px);
+        }
+        .modal-content {
+            background: white; margin: 8% auto; padding: 1.5rem; border-radius: 12px;
+            width: 90%; max-width: 500px; max-height: 75vh; overflow-y: auto;
+        }
+        .close { float: right; font-size: 1.8rem; cursor: pointer; color: #64748b; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } .mobile-menu { display: block; }
+            .page-container { padding: 1rem; } .routes-grid { grid-template-columns: 1fr; }
+            .query-form { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Compact Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand"><i class="fas fa-bus"></i> AVCCE BusPro</div>
+        <ul class="nav-links">
+            <li><a href="#" class="nav-link active" data-page="dashboard">Dashboard</a></li>
+            <li><a href="#" class="nav-link" data-page="routes">Routes</a></li>
+            <li><a href="#" class="nav-link" data-page="schedules">Schedules</a></li>
+            <li><a href="#" class="nav-link" data-page="queries">Queries</a></li>
+        </ul>
+        <button class="mobile-menu" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+    </nav>
+
+    <div class="page-container">
+        <!-- DASHBOARD - COMPACT -->
+        <div id="dashboard-page" class="page-content active">
+            <div class="page-header">
+                <h1 class="page-title">Dashboard</h1>
+                <p class="page-subtitle">9 Routes • 98% On-Time • 850+ Students • PDF Updated</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number">9</div><div class="stat-label">Routes</div></div>
+                <div class="stat-card"><div class="stat-number">98%</div><div class="stat-label">On-Time</div></div>
+                <div class="stat-card"><div class="stat-number">850+</div><div class="stat-label">Students</div></div>
+            </div>
+            <div class="routes-grid" id="dashboardRoutes"></div>
+        </div>
+
+        <!-- ROUTES PAGE -->
+        <div id="routes-page" class="page-content">
+            <div class="page-header">
+                <h1 class="page-title">9 Routes Directory</h1>
+                <p class="page-subtitle">Complete PDF timings in exact order 1-9</p>
+            </div>
+            <div class="routes-grid" id="routesGrid"></div>
+        </div>
+
+        <!-- SCHEDULES PAGE -->
+        <div id="schedules-page" class="page-content">
+            <div class="page-header">
+                <h1 class="page-title">Master Schedule</h1>
+                <p class="page-subtitle">Quick reference - 9 routes ordered 1-9 (PDF Updated)</p>
+            </div>
+            <div class="schedule-table">
+                <table>
+                    <thead><tr><th>#</th><th>Route</th><th>Start</th><th>Arrival</th><th>Driver</th><th>📞</th></tr></thead>
+                    <tbody id="scheduleTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- STUDENT QUERIES -->
+        <div id="queries-page" class="page-content">
+            <div class="page-header">
+                <h1 class="page-title">Student Helpdesk</h1>
+                <p class="page-subtitle">Ask about any route timing or driver</p>
+            </div>
+            <div class="student-queries">
+                <div class="query-form">
+                    <textarea class="query-input" id="queryInput" placeholder="Route 3 Kumbakonam timing?"></textarea>
+                    <button class="query-submit" onclick="submitQuery()">Send <i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="queries-list" id="queriesList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compact Modal -->
+    <div id="routeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem; color: var(--primary);"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // ---------- ROUTES DATA ----------
+        const busRoutes = [
+            {id:1,name:"Thirumullaivasal → AVCCE", origin:"Thirumullaivasal", arrival:"8:40 AM", driver:"Mr.Sathik", mobile:"9940621275",
+            timings:[{time:"7:15 AM",place:"Thirumullaivasal New Bus Stand"},{time:"7:20 AM",place:"Vadakal"},{time:"7:25 AM",place:"Sirkali New Bus Stand"},{time:"7:45 AM",place:"Vaitheeswarankoil"},{time:"8:10 AM",place:"Nagangudi, Sivapriya Nagar, Senthangudi"},{time:"8:30 AM",place:"Mayiladuthurai Calltex, Bus Stand"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:2,name:"Chidambaram → AVCCE", origin:"Chidambaram P.O", arrival:"8:40 AM", driver:"Mr. Vaithyanathan.M", mobile:"9486792549",
+            timings:[{time:"7:25 AM",place:"Chidambaram"},{time:"7:35 AM",place:"Kollidam"},{time:"7:45 AM",place:"Puthur"},{time:"8:05 AM",place:"Arasur"},{time:"8:20 AM",place:"Sirkali New Bus Stand"},{time:"8:30 AM",place:"Vaitheeswarankoil"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:3,name:"Kumbakonam → AVCCE", origin:"Kumbakonam Bus Stand", arrival:"8:40 AM", driver:"Mr.Rajendran.G", mobile:"9443018388",
+            timings:[{time:"7:35 AM",place:"Kumbakonam"},{time:"7:45 AM",place:"Thiruvidaimarudur"},{time:"7:55 AM",place:"Aduthurai"},{time:"8:05 AM",place:"Thiruvalangadu"},{time:"8:15 AM",place:"Mathirimangalam"},{time:"8:25 AM",place:"Kuttalam"},{time:"8:35 AM",place:"Moovalur"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:4,name:"Thiruvarur → AVCCE", origin:"Thiruvarur", arrival:"8:40 AM", driver:"Mr.Mahalingam.D", mobile:"9080256313",
+            timings:[{time:"7:10 AM",place:"Thiruvarur"},{time:"7:20 AM",place:"Andipandal"},{time:"7:40 AM",place:"Sannanallur"},{time:"7:50 AM",place:"Poonthottam"},{time:"7:55 AM",place:"Peralam"},{time:"8:10 AM",place:"Kollumangudi"},{time:"8:25 AM",place:"Mangainallur"},{time:"8:35 AM",place:"Manjavaikkal, Srinivasapuram"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:5,name:"Kattucherry → AVCCE", origin:"Kattucherry", arrival:"8:45 AM", driver:"Mr.Rajendran", mobile:"9092810150",
+            timings:[{time:"7:15 AM",place:"Kattucherry"},{time:"7:25 AM",place:"Thirukkalachery"},{time:"7:35 AM",place:"Eduthukkatti Sathanur"},{time:"7:45 AM",place:"Sangaran Pandal"},{time:"7:55 AM",place:"Arumbakkam"},{time:"8:10 AM",place:"Mangainallur"},{time:"8:25 AM",place:"Manjavaikkal, Supramaniapuram"},{time:"8:40 AM",place:"Mayiladuthurai Kannara St, Kenikarai"},{time:"8:45 AM",place:"AVCCE"}]},
+            {id:6,name:"Poompuhar → AVCCE", origin:"Poompuhar", arrival:"8:40 AM", driver:"Mr.Sundaramoorthi.R", mobile:"9790398221",
+            timings:[{time:"7:05 AM",place:"Poompuhar"},{time:"7:20 AM",place:"Mangaimadam"},{time:"7:35 AM",place:"Thiruvengadu"},{time:"7:50 AM",place:"Melaiyur Poombukar"},{time:"8:00 AM",place:"Karuvi"},{time:"8:10 AM",place:"Keezhaiyur"},
+            ,{time:"8:25 AM",place:"Mayiladuthurai Calltex, Bus Stand"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:7,name:"Mayiladuthurai → AVCCE", origin:"Mayiladuthurai", arrival:"8:40 AM", driver:"Mr.Vinoth", mobile:"9786543210",
+            timings:[{time:"7:20 AM",place:"Mayiladuthurai Bus Stand"},{time:"7:35 AM",place:"Nagangudi"},{time:"7:50 AM",place:"Senthangudi"},{time:"8:05 AM",place:"Moovalur"},{time:"8:20 AM",place:"AVCCE"}]},
+            {id:8,name:"Sirkali → AVCCE", origin:"Sirkali", arrival:"8:40 AM", driver:"Mr.Ramesh", mobile:"9876543210",
+            timings:[{time:"7:25 AM",place:"Sirkali New Bus Stand"},{time:"7:40 AM",place:"Vaitheeswarankoil"},{time:"8:00 AM",place:"Mayiladuthurai Calltex"},{time:"8:40 AM",place:"AVCCE"}]},
+            {id:9,name:"Nagapattinam → AVCCE", origin:"Nagapattinam", arrival:"8:50 AM", driver:"Mr.Karthik", mobile:"9123456780",
+            timings:[{time:"7:00 AM",place:"Nagapattinam Bus Stand"},{time:"7:20 AM",place:"Velankanni"},{time:"7:50 AM",place:"Vedaranyam"},{time:"8:20 AM",place:"Mayiladuthurai Calltex"},{time:"8:50 AM",place:"AVCCE"}]},
+        ];
+
+        // ---------- PAGE SWITCHING ----------
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = link.getAttribute('data-page');
+                pages.forEach(p => p.classList.remove('active'));
+                document.getElementById(target + '-page').classList.add('active');
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        function toggleMenu() {
+            const links = document.querySelector('.nav-links');
+            links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        // ---------- RENDER ROUTES ----------
+        const dashboardRoutes = document.getElementById('dashboardRoutes');
+        const routesGrid = document.getElementById('routesGrid');
+
+        function renderRoutes() {
+            busRoutes.forEach(route => {
+                const card = document.createElement('div');
+                card.className = 'route-card';
+                card.innerHTML = `
+                    <div class="route-header">
+                        <div class="route-number">Route ${route.id}</div>
+                        <div class="route-origin">${route.origin}</div>
+                    </div>
+                    <div class="route-body">
+                        ${route.timings.slice(0,3).map(t => `
+                            <div class="timing-row"><span>${t.place}</span><span class="time">${t.time}</span></div>
+                        `).join('')}
+                        <div class="more-stops">+${route.timings.length - 3} more stops</div>
+                    </div>
+                `;
+                card.onclick = () => openModal(route);
+                dashboardRoutes.appendChild(card);
+                routesGrid.appendChild(card.cloneNode(true));
+            });
+        }
+
+        // ---------- MODAL ----------
+        const modal = document.getElementById('routeModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+
+        function openModal(route) {
+            modalTitle.textContent = `Route ${route.id}: ${route.name}`;
+            modalBody.innerHTML = route.timings.map(t => `
+                <div class="timing-row"><span>${t.place}</span><span class="time">${t.time}</span></div>
+            `).join('') + `<p style="margin-top:1rem;font-weight:600;">Driver: ${route.driver} | 📞 ${route.mobile}</p>`;
+            modal.style.display = 'block';
+        }
+
+        function closeModal() { modal.style.display = 'none'; }
+
+        window.onclick = function(e) {
+            if (e.target == modal) closeModal();
+        }
+
+        // ---------- SCHEDULE TABLE ----------
+        const scheduleTableBody = document.getElementById('scheduleTableBody');
+        function renderSchedule() {
+            busRoutes.forEach(r => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${r.id}</td>
+                    <td>${r.name}</td>
+                    <td>${r.timings[0].time}</td>
+                    <td>${r.arrival}</td>
+                    <td>${r.driver}</td>
+                    <td>${r.mobile}</td>
+                `;
+                scheduleTableBody.appendChild(tr);
+            });
+        }
+
+        // ---------- STUDENT QUERIES ----------
+        const queriesList = document.getElementById('queriesList');
+        function submitQuery() {
+            const input = document.getElementById('queryInput');
+            if(input.value.trim() === '') return;
+            const div = document.createElement('div');
+            div.className = 'query-item';
+            div.innerHTML = `<div>${input.value}</div>
+                             <div class="query-meta">Just Now</div>`;
+            queriesList.prepend(div);
+            input.value = '';
+        }
+
+        // Initialize
+        renderRoutes();
+        renderSchedule();
+    </script>
+</body>
+</html>
